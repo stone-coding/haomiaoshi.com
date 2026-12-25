@@ -1,0 +1,66 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* ink = background, paper = text, sand = accent */
+  :root {
+    color-scheme: dark;
+    --ink: 18 22 27;
+    --line: 42 49 58;
+    --paper: 235 232 225;
+    --muted: 163 169 177;
+    --sand: 220 188 143;
+    --photo: 198 196 190;
+  }
+
+  :root[data-theme='light'] {
+    color-scheme: light;
+    --ink: 244 246 247;
+    --line: 208 214 219;
+    --paper: 24 30 37;
+    --muted: 82 92 103;
+    --sand: 122 82 28;
+    --photo: 226 229 231;
+  }
+
+  html {
+    scroll-padding-top: 6.5rem;
+  }
+
+  body {
+    @apply bg-ink font-sans text-paper antialiased;
+  }
+
+  :focus-visible {
+    @apply outline outline-2 outline-offset-4 outline-sand;
+  }
+
+  ::selection {
+    @apply bg-sand text-ink;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+}
+
+@layer components {
+  /* The photo has a white backdrop. Multiplying it onto a soft tone keeps it
+     from glaring against the dark page. */
+  .avatar {
+    @apply isolate overflow-hidden rounded-full border border-line;
+    background: rgb(var(--photo));
+  }
+
+  .avatar img {
+    @apply h-full w-full object-cover;
+    mix-blend-mode: multiply;
+  }
+
+  .link {
+    @apply underline decoration-line decoration-1 underline-offset-[6px] transition-colors hover:text-sand hover:decoration-sand;
+  }
+}
